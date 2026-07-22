@@ -167,14 +167,5 @@ flutter run
 flutter run -d chrome
 ```
 
-## Validation Reference
 
-Feature-level validation steps are maintained in feature-check.md for live demo and QA execution.
 
-## Deployment Note
-
-The project is development and demo ready. For production deployment, server-side authorization and ownership enforcement in Supabase must be fully hardened.
-
-## License
-
-No license file is currently included. Add an explicit license before public distribution.
