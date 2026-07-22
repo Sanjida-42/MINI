@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ds_001",
+    "name": "Canine Parvovirus",
+    "category": "Dogs",
+    "severity": "High",
+    "description": "A highly contagious viral illness affecting a dog's gastrointestinal tract, especially dangerous for unvaccinated puppies.",
+    "symptoms": ["Severe bloody diarrhea", "Vomiting", "Lethargy", "Loss of appetite", "Fever", "Rapid dehydration"],
+    "causes": "Spread through direct contact with infected dogs or contaminated feces, surfaces, food bowls, and clothing. The virus is extremely hardy in the environment.",
+    "treatment": "There is no cure that kills the virus; treatment is supportive at a veterinary hospital — IV fluids, anti-nausea medication, antibiotics for secondary infection, and intensive nursing. Early treatment greatly improves survival.",
+    "prevention": "Vaccinate puppies on schedule (6-8 weeks, with boosters) and keep them away from unvaccinated dogs and public areas until fully vaccinated."
+  },
+  {
+    "id": "ds_002",
+    "name": "Canine Distemper",
+    "category": "Dogs",
+    "severity": "High",
+    "description": "A serious, often fatal viral disease affecting the respiratory, gastrointestinal, and nervous systems of dogs.",
+    "symptoms": ["Fever", "Nasal and eye discharge", "Coughing", "Vomiting and diarrhea", "Twitching or seizures", "Thickened paw pads"],
+    "causes": "Airborne exposure and shared food/water bowls from infected animals. Can also spread from wildlife such as raccoons and foxes.",
+    "treatment": "No specific antiviral cure; supportive veterinary care manages symptoms — fluids, anti-seizure medication, and antibiotics for secondary infections. Outcome depends on the immune response.",
+    "prevention": "Routine distemper vaccination (part of the core DHPP vaccine) is highly effective."
+  },
+  {
+    "id": "ds_003",
+    "name": "Rabies",
+    "category": "All",
+    "severity": "High",
+    "description": "A fatal viral disease affecting the nervous system of mammals, transmissible to humans. A public-health emergency.",
+    "symptoms": ["Behavioral changes / aggression", "Excessive drooling", "Difficulty swallowing", "Paralysis", "Disorientation", "Seizures"],
+    "causes": "Transmitted through the bite of an infected animal via saliva. Common wildlife carriers include bats, jackals, and stray dogs.",
+    "treatment": "There is no treatment once symptoms appear; the disease is almost always fatal. Any suspected exposure requires immediate medical and veterinary attention.",
+    "prevention": "Keep rabies vaccinations current for all pets — it is legally required in many areas and the only reliable protection."
+  },
+  {
+    "id": "ds_004",
+    "name": "Kennel Cough",
+    "category": "Dogs",
+    "severity": "Medium",
+    "description": "A contagious respiratory infection (infectious tracheobronchitis) causing a persistent, harsh cough.",
+    "symptoms": ["Harsh, hacking cough", "Gagging or retching", "Runny nose", "Mild fever", "Reduced appetite"],
+    "causes": "Spread in places where dogs congregate (boarding kennels, parks, daycare) via airborne droplets. Often caused by Bordetella bacteria or parainfluenza virus.",
+    "treatment": "Mild cases often resolve in 1-3 weeks with rest. A vet may prescribe cough suppressants and antibiotics if a bacterial infection is present.",
+    "prevention": "The Bordetella vaccine is recommended for dogs that board or socialize frequently. Avoid crowded dog areas during outbreaks."
+  },
+  {
+    "id": "ds_005",
+    "name": "Heartworm Disease",
+    "category": "Dogs",
+    "severity": "High",
+    "description": "A serious, potentially fatal disease caused by parasitic worms living in the heart, lungs, and blood vessels.",
+    "symptoms": ["Persistent cough", "Fatigue after mild activity", "Decreased appetite", "Weight loss", "Swollen belly (advanced)"],
+    "causes": "Transmitted through the bite of an infected mosquito, which deposits larvae that mature into worms over several months.",
+    "treatment": "Treatment is costly and risky, involving a series of injections to kill the worms plus strict rest. Prevention is far safer than treatment.",
+    "prevention": "Year-round monthly heartworm preventive medication and annual testing, especially important in mosquito-prone regions."
+  },
+  {
+    "id": "ds_006",
+    "name": "Hip Dysplasia",
+    "category": "Dogs",
+    "severity": "Medium",
+    "description": "A skeletal condition where the hip joint develops abnormally, leading to arthritis and pain, common in large breeds.",
+    "symptoms": ["Difficulty rising or climbing stairs", "Bunny-hopping gait", "Stiffness", "Reduced activity", "Visible pain in hindquarters"],
+    "causes": "Largely genetic, with contributing factors including rapid growth, excess weight, and over-exercise in puppyhood.",
+    "treatment": "Managed with weight control, joint supplements, anti-inflammatory medication, and physiotherapy. Severe cases may need corrective surgery.",
+    "prevention": "Choose responsibly bred puppies, maintain a healthy weight, and avoid excessive high-impact exercise during growth."
+  },
+  {
+    "id": "ds_007",
+    "name": "Feline Leukemia (FeLV)",
+    "category": "Cats",
+    "severity": "High",
+    "description": "A viral infection that weakens a cat's immune system, increasing susceptibility to other infections and cancers.",
+    "symptoms": ["Pale gums", "Weight loss", "Recurrent infections", "Lethargy", "Poor coat condition", "Enlarged lymph nodes"],
+    "causes": "Spread between cats through saliva, grooming, shared bowls, and bite wounds. Kittens can be infected by their mother.",
+    "treatment": "No cure exists; care focuses on managing secondary infections, good nutrition, and keeping the cat indoors and stress-free.",
+    "prevention": "Vaccinate at-risk cats, test new cats before introducing them, and keep infected cats separated indoors."
+  },
+  {
+    "id": "ds_008",
+    "name": "Feline Immunodeficiency Virus (FIV)",
+    "category": "Cats",
+    "severity": "High",
+    "description": "A slow-acting virus that progressively weakens a cat's immune system, similar in concept to HIV in humans (but not transmissible to people).",
+    "symptoms": ["Recurring fever", "Gum inflammation", "Chronic infections", "Weight loss", "Poor coat", "Swollen lymph nodes"],
+    "causes": "Primarily spread through deep bite wounds during fights, most common in outdoor, unneutered male cats.",
+    "treatment": "No cure; infected cats can live for years with supportive care, prompt treatment of infections, and an indoor, low-stress lifestyle.",
+    "prevention": "Keep cats indoors, neuter to reduce fighting, and test new cats before introductions."
+  },
+  {
+    "id": "ds_009",
+    "name": "Feline Panleukopenia",
+    "category": "Cats",
+    "severity": "High",
+    "description": "A highly contagious and often fatal viral disease (feline distemper) that attacks rapidly dividing cells, including the gut and bone marrow.",
+    "symptoms": ["Sudden vomiting", "Diarrhea", "High fever", "Severe lethargy", "Loss of appetite", "Dehydration"],
+    "causes": "Spread through contact with infected feces, bodily fluids, and contaminated objects. The virus is very resistant in the environment.",
+    "treatment": "Emergency veterinary hospitalization with IV fluids, anti-nausea medication, and antibiotics. Kittens are at highest risk.",
+    "prevention": "Core vaccination (part of FVRCP) is highly effective and strongly recommended for all cats."
+  },
+  {
+    "id": "ds_010",
+    "name": "Ear Mites",
+    "category": "All",
+    "severity": "Low",
+    "description": "Tiny parasites that live in the ear canal, causing intense itching and irritation, common in cats and dogs.",
+    "symptoms": ["Frequent head shaking", "Scratching at ears", "Dark, coffee-ground-like debris", "Redness inside the ear", "Foul ear odor"],
+    "causes": "Highly contagious between animals through direct contact. Common in kittens, puppies, and outdoor pets.",
+    "treatment": "A vet will clean the ears and prescribe anti-parasitic ear drops or spot-on treatment. Treat all pets in the household.",
+    "prevention": "Routine ear checks, prompt treatment, and treating all in-contact animals to prevent re-infestation."
+  },
+  {
+    "id": "ds_011",
+    "name": "Fleas & Ticks",
+    "category": "All",
+    "severity": "Low",
+    "description": "External parasites that feed on blood, causing itching and irritation and capable of transmitting other diseases.",
+    "symptoms": ["Excessive scratching or biting", "Visible insects or flea dirt", "Hair loss", "Red, irritated skin", "Restlessness"],
+    "causes": "Picked up from the environment, other animals, or tall grass. Fleas reproduce rapidly and infest the home.",
+    "treatment": "Veterinary-approved spot-on treatments, oral medication, or collars. Treat the home environment (bedding, carpets) simultaneously.",
+    "prevention": "Year-round flea and tick preventives, regular grooming, and keeping the living area clean."
+  },
+  {
+    "id": "ds_012",
+    "name": "Ringworm",
+    "category": "All",
+    "severity": "Low",
+    "description": "A contagious fungal infection of the skin, hair, and nails (not a worm), transmissible to humans.",
+    "symptoms": ["Circular patches of hair loss", "Scaly or crusty skin", "Redness", "Brittle or broken hair", "Mild itching"],
+    "causes": "Spread by contact with infected animals, contaminated objects, or soil. Spores can survive a long time in the environment.",
+    "treatment": "Antifungal shampoos, creams, or oral medication prescribed by a vet, plus thorough cleaning of the environment.",
+    "prevention": "Isolate infected pets, disinfect bedding and grooming tools, and wash hands after handling affected animals."
+  },
+  {
+    "id": "ds_013",
+    "name": "Diabetes Mellitus",
+    "category": "All",
+    "severity": "Medium",
+    "description": "A chronic condition where the body cannot properly regulate blood sugar due to insufficient or ineffective insulin.",
+    "symptoms": ["Increased thirst", "Frequent urination", "Increased appetite with weight loss", "Lethargy", "Cloudy eyes (dogs)"],
+    "causes": "Risk factors include obesity, genetics, age, and certain medications. More common in older and overweight pets.",
+    "treatment": "Lifelong management with insulin injections, a consistent diet, and regular blood-sugar monitoring guided by a vet.",
+    "prevention": "Maintain a healthy weight, feed a balanced diet, and ensure regular exercise to reduce risk."
+  },
+  {
+    "id": "ds_014",
+    "name": "Psittacosis (Parrot Fever)",
+    "category": "Birds",
+    "severity": "Medium",
+    "description": "A bacterial infection in birds that can spread to humans, affecting the respiratory system.",
+    "symptoms": ["Nasal and eye discharge", "Ruffled feathers", "Lethargy", "Difficulty breathing", "Greenish droppings", "Loss of appetite"],
+    "causes": "Caused by Chlamydia psittaci bacteria, spread through inhaling dried droppings or respiratory secretions of infected birds.",
+    "treatment": "A course of antibiotics (commonly doxycycline) prescribed by an avian vet, often for several weeks.",
+    "prevention": "Quarantine new birds, keep cages clean and well-ventilated, and avoid overcrowding."
+  },
+  {
+    "id": "ds_015",
+    "name": "Metabolic Bone Disease",
+    "category": "Reptiles",
+    "severity": "High",
+    "description": "A common, serious condition in reptiles caused by calcium and vitamin D3 deficiency, weakening the bones.",
+    "symptoms": ["Soft or deformed jaw and limbs", "Swollen limbs", "Difficulty moving", "Tremors", "Lethargy", "Loss of appetite"],
+    "causes": "Inadequate dietary calcium, lack of UVB lighting (needed to synthesize vitamin D3), and improper diet.",
+    "treatment": "Veterinary correction of diet, calcium supplementation, and proper UVB lighting. Severe cases need intensive care.",
+    "prevention": "Provide proper UVB lighting, a calcium-rich balanced diet, and appropriate husbandry for the species."
+  },
+  {
+    "id": "ds_016",
+    "name": "Gastrointestinal Worms",
+    "category": "All",
+    "severity": "Medium",
+    "description": "Intestinal parasites (roundworms, hookworms, tapeworms) that affect digestion and overall health.",
+    "symptoms": ["Visible worms in stool or vomit", "Pot-bellied appearance", "Diarrhea", "Weight loss", "Dull coat", "Scooting"],
+    "causes": "Ingesting contaminated soil, feces, fleas, or infected prey. Puppies and kittens are often infected from the mother.",
+    "treatment": "Deworming medication prescribed by a vet, with the type and dosage matched to the parasite and pet's weight.",
+    "prevention": "Regular deworming schedule, flea control, prompt cleanup of feces, and routine fecal exams."
+  }
+]

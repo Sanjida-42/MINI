@@ -47,5 +47,15 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>MINI-PAW uses your location to show nearby veterinary clinics.</string>
+		<!-- Schemes url_launcher may query: maps/web links and the phone dialer -->
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>https</string>
+			<string>http</string>
+			<string>tel</string>
+			<string>comgooglemaps</string>
+		</array>
 	</dict>
 </plist>

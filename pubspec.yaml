@@ -55,6 +55,22 @@ dependencies:
   shared_preferences: ^2.2.2
   url_launcher: ^6.1.7
 
+  # Events Calendar month view
+  table_calendar: ^3.1.2
+
+  # AI Support (Google Gemini)
+  google_generative_ai: ^0.4.6
+
+  # Charts (Health Tracker weight graph)
+  fl_chart: ^0.69.2
+
+  # Location (Vet Locator "Near Me")
+  geolocator: ^13.0.1
+
+  # Local scheduled notifications (Health reminders)
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -83,6 +99,7 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/data/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

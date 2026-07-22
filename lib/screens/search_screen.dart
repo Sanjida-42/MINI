@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/article_service.dart';
+import '../models/article.dart';
 import '../widgets/widgets.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -11,7 +12,7 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final _searchController = TextEditingController();
-  List<Map<String, dynamic>> _results = [];
+  List<Article> _results = [];
   bool _isLoading = false;
   bool _hasSearched = false;
 
@@ -151,17 +152,24 @@ class _SearchScreenState extends State<SearchScreen> {
                     padding: const EdgeInsets.all(16),
                     itemCount: _results.length,
                     itemBuilder: (context, index) {
-                      final article = _results[index];
+                      final a = _results[index];
                       return ArticleCard(
-                        title: article['title'] ?? 'Untitled',
-                        category: article['category'] ?? 'General',
+                        title: a.title,
+                        category: a.category,
                         date: 'Recent', // Simplified for search
-                        imageUrl: article['image_url'],
+                        imageUrl: a.imageUrl,
                         onTap: () {
                           Navigator.pushNamed(
                             context,
                             '/article_details',
-                            arguments: article,
+                            arguments: {
+                              'id': a.id,
+                              'title': a.title,
+                              'content': a.content,
+                              'category': a.category,
+                              'image_url': a.imageUrl,
+                              'created_at': a.createdAt?.toIso8601String(),
+                            },
                           );
                         },
                       );

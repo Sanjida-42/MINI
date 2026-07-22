@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../models/auth_result.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 import 'user_service.dart';
+import '../core/app_log.dart';
 
 /// Service class for handling Firebase Authentication operations
 class AuthService {
@@ -19,14 +20,14 @@ class AuthService {
     required String password,
     String? displayName,
   }) async {
-    print('AuthService: Signing up user: $email');
+    AppLog.d('AuthService: Signing up user: ${AppLog.redact(email)}');
     try {
       final UserCredential userCredential = await _auth
           .createUserWithEmailAndPassword(
             email: email.trim(),
             password: password,
           );
-      print(
+      AppLog.d(
         'AuthService: Firebase signup successful: ${userCredential.user?.uid}',
       );
 
@@ -34,7 +35,7 @@ class AuthService {
       try {
         await Supabase.instance.client.auth.signInAnonymously();
       } catch (e) {
-        print('Failed to sign in anonymously to Supabase: $e');
+        AppLog.e('Failed to sign in anonymously to Supabase: $e');
       }
 
       // Update display name if provided
@@ -51,7 +52,7 @@ class AuthService {
         );
       } catch (e) {
         // Log error but don't fail signup - profile can be created later
-        print('Failed to create Supabase profile: $e');
+        AppLog.e('Failed to create Supabase profile: $e');
       }
 
       return AuthResult.success(userCredential.user!);
@@ -69,11 +70,11 @@ class AuthService {
     required String email,
     required String password,
   }) async {
-    print('AuthService: Signing in user: $email');
+    AppLog.d('AuthService: Signing in user: ${AppLog.redact(email)}');
     try {
       final UserCredential userCredential = await _auth
           .signInWithEmailAndPassword(email: email.trim(), password: password);
-      print(
+      AppLog.d(
         'AuthService: Firebase signin successful: ${userCredential.user?.uid}',
       );
 
@@ -81,7 +82,7 @@ class AuthService {
       try {
         await Supabase.instance.client.auth.signInAnonymously();
       } catch (e) {
-        print('Failed to sign in anonymously to Supabase: $e');
+        AppLog.e('Failed to sign in anonymously to Supabase: $e');
       }
 
       // Ensure user profile exists in Supabase (syncs Firebase user with Supabase public.users)
@@ -92,7 +93,7 @@ class AuthService {
           name: userCredential.user!.displayName,
         );
       } catch (e) {
-        print('AuthService: Failed to ensure Supabase profile: $e');
+        AppLog.e('AuthService: Failed to ensure Supabase profile: $e');
       }
 
       return AuthResult.success(userCredential.user!);
@@ -107,10 +108,10 @@ class AuthService {
 
   /// Sign out the current user
   Future<void> signOut() async {
-    print('AuthService: Signing out...');
+    AppLog.d('AuthService: Signing out...');
     await _auth.signOut();
     await Supabase.instance.client.auth.signOut();
-    print('AuthService: Signed out successfully');
+    AppLog.d('AuthService: Signed out successfully');
   }
 
   /// Change password for the current user

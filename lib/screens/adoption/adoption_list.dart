@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../services/adoption_service.dart';
+import '../../services/favorite_service.dart';
+import '../chat/chat_screens.dart';
 import 'add_adoption.dart'; // Import for AddAdoptionScreen if needed explicitly or via route
 
 class AdoptionScreen extends StatefulWidget {
@@ -13,8 +15,11 @@ class AdoptionScreen extends StatefulWidget {
 
 class _AdoptionScreenState extends State<AdoptionScreen> {
   List<Map<String, dynamic>> _adoptions = [];
+  Set<String> _favoriteIds = {};
   bool _isLoading = true;
   String? _currentUserId;
+  String _searchQuery = '';
+  bool _favoritesOnly = false;
 
   @override
   void initState() {
@@ -26,10 +31,14 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
   Future<void> _loadAdoptions() async {
     setState(() => _isLoading = true);
     try {
-      final adoptions = await AdoptionService.getAdoptions();
+      final results = await Future.wait([
+        AdoptionService.getAdoptions(),
+        FavoriteService.getFavoriteIds(),
+      ]);
       if (mounted) {
         setState(() {
-          _adoptions = adoptions;
+          _adoptions = results[0] as List<Map<String, dynamic>>;
+          _favoriteIds = results[1] as Set<String>;
           _isLoading = false;
         });
       }
@@ -41,6 +50,46 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
         ).showSnackBar(SnackBar(content: Text('Error loading adoptions: $e')));
       }
     }
+  }
+
+  Future<void> _toggleFavorite(String adoptionId) async {
+    // Optimistic update.
+    final wasFav = _favoriteIds.contains(adoptionId);
+    setState(() {
+      if (wasFav) {
+        _favoriteIds.remove(adoptionId);
+      } else {
+        _favoriteIds.add(adoptionId);
+      }
+    });
+    try {
+      await FavoriteService.toggle(adoptionId);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          if (wasFav) {
+            _favoriteIds.add(adoptionId);
+          } else {
+            _favoriteIds.remove(adoptionId);
+          }
+        });
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
+      }
+    }
+  }
+
+  List<Map<String, dynamic>> get _filteredAdoptions {
+    final q = _searchQuery.trim().toLowerCase();
+    return _adoptions.where((a) {
+      final id = a['id']?.toString() ?? '';
+      final favOk = !_favoritesOnly || _favoriteIds.contains(id);
+      final queryOk = q.isEmpty ||
+          (a['pet_name']?.toString().toLowerCase().contains(q) ?? false) ||
+          (a['breed']?.toString().toLowerCase().contains(q) ?? false) ||
+          (a['location']?.toString().toLowerCase().contains(q) ?? false);
+      return favOk && queryOk;
+    }).toList();
   }
 
   @override
@@ -62,49 +111,32 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator(color: Colors.teal))
           : _adoptions.isEmpty
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.pets,
-                    size: 64,
-                    color: isDark ? Colors.grey[700] : Colors.grey[400],
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.pets,
+                          size: 64,
+                          color:
+                              isDark ? Colors.grey[700] : Colors.grey[400]),
+                      const SizedBox(height: 16),
+                      Text('No pets available for adoption',
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: theme.textTheme.bodyLarge?.color)),
+                      const SizedBox(height: 8),
+                      Text('Be the first to list a pet!',
+                          style: TextStyle(
+                              color: theme.textTheme.bodySmall?.color)),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'No pets available for adoption',
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: theme.textTheme.bodyLarge?.color,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Be the first to list a pet!',
-                    style: TextStyle(color: theme.textTheme.bodySmall?.color),
-                  ),
-                ],
-              ),
-            )
-          : RefreshIndicator(
-              onRefresh: _loadAdoptions,
-              color: Colors.teal,
-              child: GridView.builder(
-                padding: const EdgeInsets.all(16),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.70,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
+                )
+              : Column(
+                  children: [
+                    _buildFilterBar(),
+                    Expanded(child: _buildGrid()),
+                  ],
                 ),
-                itemCount: _adoptions.length,
-                itemBuilder: (context, index) {
-                  final adoption = _adoptions[index];
-                  return _buildAdoptionCard(adoption);
-                },
-              ),
-            ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
           if (_currentUserId == null) {
@@ -125,6 +157,98 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
     );
   }
 
+  Widget _buildFilterBar() {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: isDark ? Colors.grey[900] : Colors.grey[200],
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: TextField(
+                onChanged: (v) => setState(() => _searchQuery = v),
+                decoration: const InputDecoration(
+                  hintText: 'Search name, breed, area...',
+                  prefixIcon: Icon(Icons.search, color: Colors.grey),
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(vertical: 12),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          ChoiceChip(
+            label: const Text('Favorites'),
+            avatar: Icon(
+                _favoritesOnly ? Icons.favorite : Icons.favorite_border,
+                size: 18,
+                color: _favoritesOnly ? Colors.white : Colors.red),
+            selected: _favoritesOnly,
+            selectedColor: Colors.red,
+            labelStyle: TextStyle(
+                color: _favoritesOnly ? Colors.white : null,
+                fontWeight:
+                    _favoritesOnly ? FontWeight.bold : FontWeight.normal),
+            onSelected: (v) => setState(() => _favoritesOnly = v),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGrid() {
+    final theme = Theme.of(context);
+    final width = MediaQuery.sizeOf(context).width;
+    final cols = width < 600 ? 2 : (width < 1024 ? 3 : 4);
+    final items = _filteredAdoptions;
+
+    if (items.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: _loadAdoptions,
+        color: Colors.teal,
+        child: ListView(
+          children: [
+            const SizedBox(height: 100),
+            Center(
+              child: Text(
+                _favoritesOnly
+                    ? 'No favorites yet — tap the ♥ on a pet'
+                    : 'No pets match your search',
+                style: TextStyle(color: theme.textTheme.bodySmall?.color),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _loadAdoptions,
+      color: Colors.teal,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1100),
+          child: GridView.builder(
+            padding: const EdgeInsets.all(16),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: cols,
+              childAspectRatio: 0.70,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+            ),
+            itemCount: items.length,
+            itemBuilder: (context, index) => _buildAdoptionCard(items[index]),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildAdoptionCard(Map<String, dynamic> adoption) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -132,6 +256,8 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
         _currentUserId != null && adoption['user_id'] == _currentUserId;
     final status = adoption['status'] as String? ?? 'available';
     final isAdopted = status.toLowerCase() == 'adopted';
+    final id = adoption['id']?.toString() ?? '';
+    final isFav = _favoriteIds.contains(id);
 
     return GestureDetector(
       onTap: () => _showPetDetails(adoption),
@@ -236,6 +362,25 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
                       ),
                     ),
                   ),
+                  if (!isOwner)
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: GestureDetector(
+                        onTap: () => _toggleFavorite(id),
+                        child: CircleAvatar(
+                          radius: 16,
+                          backgroundColor:
+                              (isDark ? Colors.black : Colors.white)
+                                  .withValues(alpha: 0.85),
+                          child: Icon(
+                            isFav ? Icons.favorite : Icons.favorite_border,
+                            color: Colors.red,
+                            size: 18,
+                          ),
+                        ),
+                      ),
+                    ),
                   if (isOwner)
                     Positioned(
                       top: 8,
@@ -564,8 +709,25 @@ class _AdoptionScreenState extends State<AdoptionScreen> {
                           ),
                           ElevatedButton.icon(
                             onPressed: () {
-                              Navigator.pop(context);
-                              Navigator.pushNamed(context, '/chat_list');
+                              final ownerId = adoption['user_id'] as String?;
+                              final messenger = ScaffoldMessenger.of(context);
+                              final navigator = Navigator.of(context);
+                              navigator.pop();
+                              if (ownerId == null ||
+                                  ownerId == _currentUserId) {
+                                messenger.showSnackBar(const SnackBar(
+                                    content:
+                                        Text("You can't message yourself.")));
+                                return;
+                              }
+                              navigator.push(
+                                MaterialPageRoute(
+                                  builder: (_) => ChatDetailScreen(
+                                    otherUserId: ownerId,
+                                    otherName: ownerName.toString(),
+                                  ),
+                                ),
+                              );
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.teal,

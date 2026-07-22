@@ -5,13 +5,15 @@
 *.swp
 .DS_Store
 .atom/
+.build/
 .buildlog/
 .history
 .svn/
+.swiftpm/
 migrate_working_dir/
 
 # IntelliJ related
-*.iml
+
 *.ipr
 *.iws
 .idea/
@@ -47,6 +49,7 @@ app.*.map.json
 .env
 .env.local
 .env.*.local
+lib/firebase_options.dart
 lib/config/env.dart
 lib/config/app_config.dart
 android/app/google-services.json

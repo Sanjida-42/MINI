@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/app_config.dart';
+import '../core/app_log.dart';
 
 class SupabaseService {
   static SupabaseClient? _client;
@@ -14,16 +15,16 @@ class SupabaseService {
   }
 
   static Future<void> initialize() async {
-    print('SupabaseService: Initializing...');
+    AppLog.d('SupabaseService: Initializing...');
     try {
       await Supabase.initialize(
         url: AppConfig.supabaseUrl,
         anonKey: AppConfig.supabaseAnonKey,
       );
       _client = Supabase.instance.client;
-      print('SupabaseService: Initialization successful');
+      AppLog.d('SupabaseService: Initialization successful');
     } catch (e) {
-      print('SupabaseService: Initialization failed: $e');
+      AppLog.e('SupabaseService: Initialization failed: $e');
       rethrow;
     }
   }

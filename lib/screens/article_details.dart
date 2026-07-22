@@ -52,13 +52,17 @@ class ArticleDetailsScreen extends StatelessWidget {
               background: Container(
                 color: isDark ? Colors.grey[900] : Colors.grey[300],
                 child: imageUrl != null && imageUrl.isNotEmpty
-                    ? Image.network(
-                        imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => Icon(
-                          Icons.image,
-                          size: 100,
-                          color: isDark ? Colors.grey[700] : Colors.white,
+                    ? Hero(
+                        tag: 'article_$imageUrl',
+                        child: Image.network(
+                          imageUrl,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          errorBuilder: (_, _, _) => Icon(
+                            Icons.image,
+                            size: 100,
+                            color: isDark ? Colors.grey[700] : Colors.white,
+                          ),
                         ),
                       )
                     : Icon(

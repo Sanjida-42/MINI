@@ -1,4 +1,5 @@
 import 'package:mini/services/supabase_service.dart';
+import '../core/app_log.dart';
 
 class UserService {
   static final _client = SupabaseService.client;
@@ -11,7 +12,7 @@ class UserService {
     String? phone,
     String? avatarUrl,
   }) async {
-    print('UserService: Creating profile for $userId ($email)');
+    AppLog.d('UserService: Creating profile for ${AppLog.redact(userId)} (${AppLog.redact(email)})');
     try {
       await _client.from('users').insert({
         'id': userId,
@@ -20,14 +21,14 @@ class UserService {
         'phone': phone,
         'avatar_url': avatarUrl,
       });
-      print('UserService: Profile created successfully');
+      AppLog.d('UserService: Profile created successfully');
     } catch (e) {
       // If error is duplicate key, it means profile already exists, which is fine
       if (e.toString().contains('duplicate key value')) {
-        print('UserService: Profile already exists (duplicate key)');
+        AppLog.d('UserService: Profile already exists (duplicate key)');
         return;
       }
-      print('UserService: Failed to create profile: $e');
+      AppLog.e('UserService: Failed to create profile: $e');
       throw Exception('Failed to create user profile: $e');
     }
   }
@@ -38,17 +39,17 @@ class UserService {
     required String email,
     String? name,
   }) async {
-    print('UserService: Ensuring profile exists for $userId');
+    AppLog.d('UserService: Ensuring profile exists for ${AppLog.redact(userId)}');
     try {
       final profile = await getProfile(userId);
       if (profile == null) {
-        print('UserService: Profile missing, creating now...');
+        AppLog.d('UserService: Profile missing, creating now...');
         await createProfile(userId: userId, name: name ?? 'User', email: email);
       } else {
-        print('UserService: Profile already exists');
+        AppLog.d('UserService: Profile already exists');
       }
     } catch (e) {
-      print('UserService: Error in ensureProfile: $e');
+      AppLog.e('UserService: Error in ensureProfile: $e');
       // Attempt create anyway as fallback in case getProfile failed due to RLS but insert might work
       if (!e.toString().contains('duplicate key')) {
         try {

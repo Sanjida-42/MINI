@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../services/post_service.dart';
 import 'package:share_plus/share_plus.dart';
+import 'shared/mention_text.dart';
+import '../core/app_log.dart';
 
 // Article Card Widget for Home Screen
 class ArticleCard extends StatelessWidget {
@@ -48,7 +50,9 @@ class ArticleCard extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(15),
                 ),
-                child: Image.network(
+                child: Hero(
+                  tag: 'article_$imageUrl',
+                  child: Image.network(
                   imageUrl!,
                   height: 150,
                   width: double.infinity,
@@ -62,6 +66,7 @@ class ArticleCard extends StatelessWidget {
                       color: isDark ? Colors.grey[600] : Colors.grey,
                     ),
                   ),
+                ),
                 ),
               )
             else
@@ -356,6 +361,8 @@ class PostCard extends StatefulWidget {
   final int comments;
   final String? currentUserId;
   final VoidCallback? onRefresh;
+  final String? imageUrl;
+  final List<String> tags;
 
   const PostCard({
     super.key,
@@ -368,6 +375,8 @@ class PostCard extends StatefulWidget {
     required this.comments,
     this.currentUserId,
     this.onRefresh,
+    this.imageUrl,
+    this.tags = const [],
   });
 
   @override
@@ -411,7 +420,7 @@ class _PostCardState extends State<PostCard> {
         setState(() => _isLiked = liked);
       }
     } catch (e) {
-      print('PostCard: Error checking like: $e');
+      AppLog.e('PostCard: Error checking like: $e');
     }
   }
 
@@ -659,13 +668,50 @@ class _PostCardState extends State<PostCard> {
             ],
           ),
           const SizedBox(height: 15),
-          Text(
+          MentionText(
             widget.content,
             style: TextStyle(
               color: theme.textTheme.bodyLarge?.color,
               height: 1.5,
             ),
           ),
+          if (widget.imageUrl != null) ...[
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Hero(
+                tag: 'post_${widget.postId}',
+                child: Image.network(
+                  widget.imageUrl!,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ],
+          if (widget.tags.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: widget.tags
+                  .map((t) => Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.teal.withAlpha(isDark ? 51 : 26),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text('#$t',
+                            style: const TextStyle(
+                                color: Colors.teal,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600)),
+                      ))
+                  .toList(),
+            ),
+          ],
           const SizedBox(height: 15),
           Divider(color: theme.dividerColor),
           const SizedBox(height: 10),
@@ -1092,7 +1138,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
                                         ),
                                       ),
                                       const SizedBox(height: 4),
-                                      Text(
+                                      MentionText(
                                         content,
                                         style: const TextStyle(
                                           fontSize: 14,

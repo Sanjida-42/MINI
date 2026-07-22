@@ -1,0 +1,146 @@
+[
+  {
+    "id": "tf_001",
+    "name": "Chocolate",
+    "category": "All",
+    "severity": "High",
+    "symptoms": ["Vomiting", "Diarrhea", "Rapid breathing", "Increased heart rate", "Tremors", "Seizures"],
+    "why": "Contains theobromine and caffeine, which pets metabolize very slowly. Dark and baking chocolate are the most dangerous.",
+    "action": "Call a vet immediately. Note the type and amount eaten and your pet's weight. Do not wait for symptoms to appear."
+  },
+  {
+    "id": "tf_002",
+    "name": "Grapes & Raisins",
+    "category": "Dogs",
+    "severity": "High",
+    "symptoms": ["Vomiting", "Lethargy", "Loss of appetite", "Reduced urination", "Kidney failure"],
+    "why": "Even small amounts can cause sudden kidney failure in dogs. The exact toxic compound is still unknown.",
+    "action": "Treat as an emergency — contact a vet right away, even if only a small amount was eaten."
+  },
+  {
+    "id": "tf_003",
+    "name": "Onions & Garlic",
+    "category": "All",
+    "severity": "High",
+    "symptoms": ["Weakness", "Pale gums", "Rapid breathing", "Vomiting", "Reddish urine"],
+    "why": "All forms (raw, cooked, powdered) damage red blood cells and cause anemia. Cats are especially sensitive.",
+    "action": "Contact a vet. Avoid table scraps and seasoned foods that often contain onion/garlic powder."
+  },
+  {
+    "id": "tf_004",
+    "name": "Xylitol (Sweetener)",
+    "category": "Dogs",
+    "severity": "High",
+    "symptoms": ["Sudden weakness", "Vomiting", "Loss of coordination", "Collapse", "Seizures"],
+    "why": "A sugar substitute in gum, candy, and peanut butter that causes a dangerous drop in blood sugar and liver damage in dogs.",
+    "action": "This is a rapid emergency — get to a vet immediately. Check peanut butter labels before sharing."
+  },
+  {
+    "id": "tf_005",
+    "name": "Alcohol",
+    "category": "All",
+    "severity": "High",
+    "symptoms": ["Disorientation", "Vomiting", "Difficulty breathing", "Tremors", "Coma"],
+    "why": "Pets are far more sensitive than humans; even small amounts affect the brain and liver. Also found in raw dough.",
+    "action": "Seek emergency veterinary care immediately. Keep all alcoholic drinks out of reach."
+  },
+  {
+    "id": "tf_006",
+    "name": "Caffeine",
+    "category": "All",
+    "severity": "High",
+    "symptoms": ["Restlessness", "Rapid heart rate", "Tremors", "Elevated blood pressure", "Seizures"],
+    "why": "Coffee, tea, energy drinks, and pills contain stimulants that pets cannot tolerate.",
+    "action": "Contact a vet immediately. Keep coffee grounds, tea bags, and pills secured."
+  },
+  {
+    "id": "tf_007",
+    "name": "Macadamia Nuts",
+    "category": "Dogs",
+    "severity": "Medium",
+    "symptoms": ["Weakness in hind legs", "Vomiting", "Tremors", "Fever", "Lethargy"],
+    "why": "Cause weakness, overheating, and tremors in dogs even in small amounts. The toxic mechanism is not fully understood.",
+    "action": "Call a vet for guidance. Symptoms usually appear within 12 hours and often resolve with care."
+  },
+  {
+    "id": "tf_008",
+    "name": "Avocado",
+    "category": "Birds",
+    "severity": "Medium",
+    "symptoms": ["Difficulty breathing", "Weakness", "Fluid around the heart", "Sudden death (birds)"],
+    "why": "Contains persin, which is especially dangerous to birds and rabbits. The pit is also a choking/obstruction hazard.",
+    "action": "Keep avocado away from birds and small pets. Contact a vet if ingested."
+  },
+  {
+    "id": "tf_009",
+    "name": "Cooked Bones",
+    "category": "All",
+    "severity": "Medium",
+    "symptoms": ["Choking", "Gagging", "Vomiting", "Constipation", "Bloody stool"],
+    "why": "Cooked bones splinter easily and can cause choking, mouth injuries, or internal blockages and punctures.",
+    "action": "Watch for choking or distress and call a vet if the pet seems uncomfortable. Never give cooked bones."
+  },
+  {
+    "id": "tf_010",
+    "name": "Raw Yeast Dough",
+    "category": "All",
+    "severity": "High",
+    "symptoms": ["Swollen, painful belly", "Retching", "Weakness", "Disorientation"],
+    "why": "Rises inside the warm stomach causing painful bloating, and ferments into alcohol — a double danger.",
+    "action": "Treat as an emergency and contact a vet immediately if raw dough is eaten."
+  },
+  {
+    "id": "tf_011",
+    "name": "Milk & Dairy",
+    "category": "All",
+    "severity": "Low",
+    "symptoms": ["Diarrhea", "Gas", "Stomach upset", "Vomiting"],
+    "why": "Most adult pets are lactose intolerant and cannot properly digest dairy.",
+    "action": "Usually mild — withhold dairy and provide water. See a vet if diarrhea is severe or persistent."
+  },
+  {
+    "id": "tf_012",
+    "name": "Salt & Salty Snacks",
+    "category": "All",
+    "severity": "Medium",
+    "symptoms": ["Excessive thirst", "Vomiting", "Diarrhea", "Tremors", "Seizures"],
+    "why": "Large amounts of salt (chips, pretzels, playdough) can cause dangerous sodium ion poisoning.",
+    "action": "Ensure fresh water is available and call a vet if a large amount was eaten or tremors appear."
+  },
+  {
+    "id": "tf_013",
+    "name": "Cherry Pits & Apple Seeds",
+    "category": "All",
+    "severity": "Medium",
+    "symptoms": ["Difficulty breathing", "Bright red gums", "Dilated pupils", "Panting"],
+    "why": "Pits and seeds contain cyanide compounds; they are also a choking and intestinal-blockage risk.",
+    "action": "Remove all pits and seeds before offering fruit. Contact a vet if several were swallowed."
+  },
+  {
+    "id": "tf_014",
+    "name": "Raw Fish",
+    "category": "Cats",
+    "severity": "Medium",
+    "symptoms": ["Loss of appetite", "Weakness", "Seizures (severe cases)"],
+    "why": "Regular raw fish can destroy thiamine (vitamin B1), leading to a serious deficiency in cats.",
+    "action": "Feed cooked fish only and in moderation. See a vet if neurological signs appear."
+  },
+  {
+    "id": "tf_015",
+    "name": "Green Potatoes & Tomatoes",
+    "category": "All",
+    "severity": "Low",
+    "symptoms": ["Stomach upset", "Lethargy", "Weakness", "Confusion"],
+    "why": "Unripe (green) parts contain solanine, which is toxic in larger amounts. Ripe, cooked flesh is generally safe.",
+    "action": "Avoid green/unripe pieces and stems. Contact a vet if a large amount was eaten."
+  },
+  {
+    "id": "tf_016",
+    "name": "Nutmeg",
+    "category": "All",
+    "severity": "Medium",
+    "symptoms": ["Disorientation", "Increased heart rate", "Dry mouth", "Abdominal pain", "Tremors"],
+    "why": "Contains myristicin, which can cause hallucinations and a rapid heart rate in pets.",
+    "action": "Keep baked goods and spice racks out of reach. Contact a vet if a notable amount was ingested."
+  }
+]

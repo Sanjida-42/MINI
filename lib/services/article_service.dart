@@ -1,52 +1,76 @@
 import 'supabase_service.dart';
+import '../models/article.dart';
 
 class ArticleService {
   static final _client = SupabaseService.client;
 
-  // Get all articles (remove status filter)
-  static Future<List<Map<String, dynamic>>> getArticles() async {
+  static const _publishedFilter = 'published';
+
+  /// All published articles, newest first.
+  static Future<List<Article>> getArticles() async {
     try {
       final response = await _client
           .from('articles')
           .select('*')
+          .eq('status', _publishedFilter)
           .order('created_at', ascending: false);
-      return List<Map<String, dynamic>>.from(response);
+      return List<Map<String, dynamic>>.from(response)
+          .map(Article.fromMap)
+          .toList();
     } catch (e) {
       throw Exception('Failed to fetch articles: $e');
     }
   }
 
-  // Get by category (remove status filter)
-  static Future<List<Map<String, dynamic>>> getArticlesByCategory(
-    String category,
-  ) async {
+  /// Latest published articles for the featured carousel.
+  static Future<List<Article>> getFeatured({int limit = 5}) async {
     try {
       final response = await _client
           .from('articles')
           .select('*')
+          .eq('status', _publishedFilter)
+          .order('created_at', ascending: false)
+          .limit(limit);
+      return List<Map<String, dynamic>>.from(response)
+          .map(Article.fromMap)
+          .toList();
+    } catch (e) {
+      throw Exception('Failed to fetch featured articles: $e');
+    }
+  }
+
+  static Future<List<Article>> getArticlesByCategory(String category) async {
+    try {
+      final response = await _client
+          .from('articles')
+          .select('*')
+          .eq('status', _publishedFilter)
           .eq('category', category)
           .order('created_at', ascending: false);
-      return List<Map<String, dynamic>>.from(response);
+      return List<Map<String, dynamic>>.from(response)
+          .map(Article.fromMap)
+          .toList();
     } catch (e) {
       throw Exception('Failed to fetch articles: $e');
     }
   }
 
-  // Search (remove status filter)
-  static Future<List<Map<String, dynamic>>> searchArticles(String query) async {
+  static Future<List<Article>> searchArticles(String query) async {
     try {
       final response = await _client
           .from('articles')
           .select('*')
+          .eq('status', _publishedFilter)
           .or('title.ilike.%$query%,content.ilike.%$query%')
           .order('created_at', ascending: false);
-      return List<Map<String, dynamic>>.from(response);
+      return List<Map<String, dynamic>>.from(response)
+          .map(Article.fromMap)
+          .toList();
     } catch (e) {
       throw Exception('Failed to search articles: $e');
     }
   }
 
-  /// Submit a new article for review
   static Future<void> submitArticle({
     required String authorId,
     required String title,
@@ -61,7 +85,6 @@ class ArticleService {
         'category': category,
         'image_url': imageUrl,
         'author_id': authorId,
-        // Status is enforced by RLS policy to be 'review'
       });
     } catch (e) {
       throw Exception('Failed to submit article: $e');
